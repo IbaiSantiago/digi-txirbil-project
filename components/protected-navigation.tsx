@@ -64,7 +64,7 @@ export function ProtectedNavigation() {
   return (
     <header className="sticky top-0 z-30 border-b border-border/70 bg-background/85 shadow-[0_8px_24px_-22px_hsl(var(--foreground)/0.5)] backdrop-blur-2xl">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:h-[72px] lg:px-8">
-        <Link href="/protected" aria-label="TXIRBIL, ir al panel de control" className="shrink-0">
+        <Link href="/" aria-label="TXIRBIL, volver a la portada" className="shrink-0">
           <BrandLogo size="sm" />
         </Link>
         <NavigationLinks />
