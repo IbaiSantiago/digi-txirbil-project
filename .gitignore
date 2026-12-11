@@ -25,5 +25,13 @@ yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 
+# Datos temporales del Supabase CLI y archivos personales del editor
+/supabase/.temp/
+.idea/
+*.swp
+*.swo
+*.orig
+*.rej
+
 # Claves privadas y certificados locales
 *.pem

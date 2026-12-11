@@ -29,14 +29,18 @@ de IA. La aplicación está preparada para su despliegue en Vercel.
 ## 2. Funcionalidades
 _Marca lo que está terminado y añade capturas en `docs/capturas/`._
 
-- [ ] Portada e identidad visual
+- [x] Portada e identidad visual
 - [ ] Inicio de sesión y roles (dirección, calidad, operario, cliente)
-- [ ] Consulta de órdenes de fabricación
-- [ ] Formulario de parte de producción e incidencias
+- [x] Consulta de órdenes de fabricación (relaciones, filtros y paginación de 25)
+- [x] Formulario de parte de producción con observaciones vinculadas a incidencias
 - [ ] Panel de control con KPI (OEE, rechazo, OTD, no calidad)
 - [ ] Clasificador de incidencias con IA
 - [ ] Asistente «Pregunta a la planta»
 - [ ] Aviso legal, privacidad y cookies
+
+El registro del parte requiere ejecutar [`supabase/03-registrar-parte-produccion.sql`](supabase/03-registrar-parte-produccion.sql)
+en el Editor SQL de Supabase. La función usa el rol de la sesión (`SECURITY
+INVOKER`) y mantiene las comprobaciones de RLS.
 
 ## 3. Arquitectura
 
