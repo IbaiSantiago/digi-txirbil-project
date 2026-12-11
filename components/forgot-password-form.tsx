@@ -12,6 +12,7 @@ import {
 } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { getAuthErrorMessage } from "@/lib/auth-messages";
 import Link from "next/link";
 import { useState } from "react";
 
@@ -40,9 +41,7 @@ export function ForgotPasswordForm({
       if (error) throw error;
       setSuccess(true);
     } catch (error: unknown) {
-      setError(
-        error instanceof Error ? error.message : "Se ha producido un error inesperado.",
-      );
+      setError(getAuthErrorMessage(error, "reset"));
     } finally {
       setIsLoading(false);
     }

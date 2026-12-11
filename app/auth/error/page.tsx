@@ -9,19 +9,18 @@ async function ErrorContent({
   searchParams: Promise<{ error: string }>;
 }) {
   const params = await searchParams;
+  const messages: Record<string, string> = {
+    confirmation_failed:
+      "No se pudo confirmar el correo. El enlace puede haber caducado o ya se ha utilizado.",
+    missing_confirmation_data:
+      "El enlace de confirmación está incompleto. Solicita uno nuevo e inténtalo otra vez.",
+  };
 
   return (
-    <>
-      {params?.error ? (
-        <p className="text-sm leading-6 text-muted-foreground">
-          Código de error: {params.error}
-        </p>
-      ) : (
-        <p className="text-sm leading-6 text-muted-foreground">
-          Se ha producido un error inesperado.
-        </p>
-      )}
-    </>
+    <p className="text-sm leading-6 text-muted-foreground">
+      {messages[params?.error ?? ""] ??
+        "No se pudo completar la operación. Vuelve a intentarlo o solicita un enlace nuevo."}
+    </p>
   );
 }
 

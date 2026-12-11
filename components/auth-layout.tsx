@@ -1,10 +1,11 @@
 import {
   ArrowLeft,
-  Factory,
   Gauge,
   ShieldCheck,
   Sparkles,
 } from "lucide-react";
+import { BrandLogo } from "@/components/brand-logo";
+import { LegalLinks } from "@/components/legal-links";
 import Link from "next/link";
 
 export function AuthLayout({ children }: { children: React.ReactNode }) {
@@ -17,12 +18,7 @@ export function AuthLayout({ children }: { children: React.ReactNode }) {
           <div className="pointer-events-none absolute -bottom-28 -left-28 size-80 rounded-full bg-orange-500/15 blur-[90px]" />
           <div className="relative">
             <Link href="/" className="inline-flex items-center gap-3">
-              <span className="flex size-11 items-center justify-center rounded-xl bg-gradient-to-br from-orange-300 to-orange-500 text-slate-950 shadow-lg shadow-orange-500/20">
-                <Factory className="size-5" aria-hidden="true" />
-              </span>
-              <span className="text-sm font-bold tracking-wide">
-                TXIRBIL <span className="font-medium text-white/60">/ PLANTA 4.0</span>
-              </span>
+              <BrandLogo inverse />
             </Link>
           </div>
 
@@ -71,9 +67,10 @@ export function AuthLayout({ children }: { children: React.ReactNode }) {
             Volver al inicio
           </Link>
           <div className="mx-auto w-full max-w-md">{children}</div>
-          <p className="mt-8 text-center text-[11px] text-muted-foreground">
-            TXIRBIL Mecanizados S.L. · Entorno formativo
-          </p>
+          <div className="mt-8 flex flex-col items-center gap-3 text-center text-[11px] text-muted-foreground">
+            <p>TXIRBIL Mecanizados S.L. · Entorno formativo</p>
+            <LegalLinks />
+          </div>
         </section>
       </div>
     </main>
