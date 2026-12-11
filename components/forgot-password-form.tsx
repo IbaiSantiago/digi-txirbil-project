@@ -40,7 +40,9 @@ export function ForgotPasswordForm({
       if (error) throw error;
       setSuccess(true);
     } catch (error: unknown) {
-      setError(error instanceof Error ? error.message : "An error occurred");
+      setError(
+        error instanceof Error ? error.message : "Se ha producido un error inesperado.",
+      );
     } finally {
       setIsLoading(false);
     }
@@ -49,53 +51,53 @@ export function ForgotPasswordForm({
   return (
     <div className={cn("flex flex-col gap-6", className)} {...props}>
       {success ? (
-        <Card>
-          <CardHeader>
-            <CardTitle className="text-2xl">Check Your Email</CardTitle>
-            <CardDescription>Password reset instructions sent</CardDescription>
+        <Card className="border-border/80 shadow-lg shadow-slate-950/5">
+          <CardHeader className="space-y-2 p-6 sm:p-8">
+            <CardTitle className="text-2xl tracking-tight">Revisa tu correo</CardTitle>
+            <CardDescription>Te hemos enviado las instrucciones.</CardDescription>
           </CardHeader>
-          <CardContent>
-            <p className="text-sm text-muted-foreground">
-              If you registered using your email and password, you will receive
-              a password reset email.
+          <CardContent className="px-6 pb-6 sm:px-8 sm:pb-8">
+            <p className="text-sm leading-6 text-muted-foreground">
+              Si tu cuenta está registrada con este correo, recibirás un mensaje
+              con los pasos para restablecer la contraseña.
             </p>
           </CardContent>
         </Card>
       ) : (
-        <Card>
-          <CardHeader>
-            <CardTitle className="text-2xl">Reset Your Password</CardTitle>
-            <CardDescription>
-              Type in your email and we&apos;ll send you a link to reset your
-              password
+        <Card className="border-border/80 shadow-lg shadow-slate-950/5">
+          <CardHeader className="space-y-2 p-6 sm:p-8">
+            <CardTitle className="text-2xl tracking-tight">Recupera tu contraseña</CardTitle>
+            <CardDescription className="leading-6">
+              Escribe tu correo y te enviaremos un enlace para restablecerla.
             </CardDescription>
           </CardHeader>
-          <CardContent>
-            <form onSubmit={handleForgotPassword}>
-              <div className="flex flex-col gap-6">
+          <CardContent className="px-6 pb-6 sm:px-8 sm:pb-8">
+            <form onSubmit={handleForgotPassword} className="space-y-5">
+              <div className="flex flex-col gap-5">
                 <div className="grid gap-2">
-                  <Label htmlFor="email">Email</Label>
+                  <Label htmlFor="email">Correo electrónico</Label>
                   <Input
                     id="email"
                     type="email"
-                    placeholder="m@example.com"
+                    placeholder="nombre@empresa.es"
+                    autoComplete="email"
                     required
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                   />
                 </div>
-                {error && <p className="text-sm text-red-500">{error}</p>}
-                <Button type="submit" className="w-full" disabled={isLoading}>
-                  {isLoading ? "Sending..." : "Send reset email"}
+                {error && <p role="alert" className="rounded-lg bg-destructive/10 px-3 py-2 text-sm text-destructive">{error}</p>}
+                <Button type="submit" size="lg" className="w-full" disabled={isLoading}>
+                  {isLoading ? "Enviando..." : "Enviar enlace"}
                 </Button>
               </div>
-              <div className="mt-4 text-center text-sm">
-                Already have an account?{" "}
+              <div className="mt-5 text-center text-sm text-muted-foreground">
+                ¿Recuerdas tu contraseña?{" "}
                 <Link
                   href="/auth/login"
-                  className="underline underline-offset-4"
+                  className="font-semibold text-primary underline-offset-4 hover:underline"
                 >
-                  Login
+                  Inicia sesión
                 </Link>
               </div>
             </form>

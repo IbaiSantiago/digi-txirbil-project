@@ -1,0 +1,24 @@
+node_modules/
+
+# Compilaciones y cachés
+.next/
+/out/
+/build/
+/dist/
+.vercel/
+.turbo/
+coverage/
+*.tsbuildinfo
+
+# Variables de entorno locales (mantener las plantillas de ejemplo)
+.env*
+!.env.example
+!.env.*.example
+
+# Archivos del sistema y registros
+.DS_Store
+Thumbs.db
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*

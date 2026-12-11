@@ -1,18 +1,20 @@
+import { AlertTriangle } from "lucide-react";
 import { Badge } from "./ui/badge";
 import { Button } from "./ui/button";
 
 export function EnvVarWarning() {
   return (
-    <div className="flex gap-4 items-center">
-      <Badge variant={"outline"} className="font-normal">
-        Supabase environment variables required
+    <div className="flex items-center gap-3">
+      <Badge variant="outline" className="gap-1.5 border-amber-500/30 bg-amber-500/10 text-amber-700 dark:text-amber-300">
+        <AlertTriangle className="size-3.5" aria-hidden="true" />
+        <span className="hidden sm:inline">Configuración de Supabase pendiente</span>
       </Badge>
       <div className="flex gap-2">
-        <Button size="sm" variant={"outline"} disabled>
-          Sign in
+        <Button size="sm" variant="outline" disabled>
+          Iniciar sesión
         </Button>
-        <Button size="sm" variant={"default"} disabled>
-          Sign up
+        <Button size="sm" disabled>
+          Crear cuenta
         </Button>
       </div>
     </div>

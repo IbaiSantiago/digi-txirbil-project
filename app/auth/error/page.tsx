@@ -1,4 +1,6 @@
+import { AuthLayout } from "@/components/auth-layout";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { AlertCircle } from "lucide-react";
 import { Suspense } from "react";
 
 async function ErrorContent({
@@ -11,12 +13,12 @@ async function ErrorContent({
   return (
     <>
       {params?.error ? (
-        <p className="text-sm text-muted-foreground">
-          Code error: {params.error}
+        <p className="text-sm leading-6 text-muted-foreground">
+          Código de error: {params.error}
         </p>
       ) : (
-        <p className="text-sm text-muted-foreground">
-          An unspecified error occurred.
+        <p className="text-sm leading-6 text-muted-foreground">
+          Se ha producido un error inesperado.
         </p>
       )}
     </>
@@ -29,23 +31,20 @@ export default function Page({
   searchParams: Promise<{ error: string }>;
 }) {
   return (
-    <div className="flex min-h-svh w-full items-center justify-center p-6 md:p-10">
-      <div className="w-full max-w-sm">
-        <div className="flex flex-col gap-6">
-          <Card>
-            <CardHeader>
-              <CardTitle className="text-2xl">
-                Sorry, something went wrong.
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <Suspense>
-                <ErrorContent searchParams={searchParams} />
-              </Suspense>
-            </CardContent>
-          </Card>
-        </div>
-      </div>
-    </div>
+    <AuthLayout>
+      <Card className="border-border/80 shadow-lg shadow-slate-950/5">
+        <CardHeader className="space-y-4 p-6 sm:p-8">
+          <span className="flex size-12 items-center justify-center rounded-2xl bg-destructive/10 text-destructive">
+            <AlertCircle className="size-6" aria-hidden="true" />
+          </span>
+          <CardTitle className="text-2xl tracking-tight">No se pudo completar la operación</CardTitle>
+        </CardHeader>
+        <CardContent className="px-6 pb-6 sm:px-8 sm:pb-8">
+          <Suspense>
+            <ErrorContent searchParams={searchParams} />
+          </Suspense>
+        </CardContent>
+      </Card>
+    </AuthLayout>
   );
 }
