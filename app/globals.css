@@ -4,58 +4,58 @@
 
 @layer base {
   :root {
-    --background: 210 33% 98%;
-    --foreground: 215 28% 17%;
+    --background: 210 30% 97%;
+    --foreground: 222 34% 12%;
     --card: 0 0% 100%;
-    --card-foreground: 215 28% 17%;
+    --card-foreground: 222 34% 12%;
     --popover: 0 0% 100%;
-    --popover-foreground: 215 28% 17%;
-    --primary: 158 64% 34%;
+    --popover-foreground: 222 34% 12%;
+    --primary: 20 91% 43%;
     --primary-foreground: 0 0% 100%;
-    --secondary: 210 25% 94%;
-    --secondary-foreground: 215 24% 24%;
-    --muted: 210 25% 95%;
-    --muted-foreground: 215 12% 46%;
-    --accent: 158 46% 94%;
-    --accent-foreground: 158 62% 25%;
+    --secondary: 210 24% 93%;
+    --secondary-foreground: 222 28% 20%;
+    --muted: 210 24% 94%;
+    --muted-foreground: 218 13% 43%;
+    --accent: 24 100% 95%;
+    --accent-foreground: 20 82% 32%;
     --destructive: 0 72% 51%;
     --destructive-foreground: 0 0% 100%;
-    --border: 214 22% 89%;
-    --input: 214 22% 86%;
-    --ring: 158 64% 37%;
-    --chart-1: 158 64% 37%;
-    --chart-2: 199 73% 45%;
-    --chart-3: 36 85% 55%;
-    --chart-4: 260 60% 62%;
-    --chart-5: 0 68% 60%;
-    --radius: 0.875rem;
+    --border: 216 20% 88%;
+    --input: 216 20% 85%;
+    --ring: 20 91% 43%;
+    --chart-1: 20 91% 48%;
+    --chart-2: 210 72% 46%;
+    --chart-3: 154 52% 38%;
+    --chart-4: 260 54% 58%;
+    --chart-5: 0 68% 54%;
+    --radius: 1rem;
   }
 
   .dark {
-    --background: 218 28% 9%;
+    --background: 222 35% 8%;
     --foreground: 210 25% 94%;
-    --card: 218 24% 12%;
+    --card: 222 29% 11%;
     --card-foreground: 210 25% 94%;
-    --popover: 218 24% 12%;
+    --popover: 222 29% 11%;
     --popover-foreground: 210 25% 94%;
-    --primary: 158 58% 47%;
-    --primary-foreground: 218 28% 9%;
-    --secondary: 217 20% 18%;
+    --primary: 22 96% 58%;
+    --primary-foreground: 222 35% 8%;
+    --secondary: 220 22% 17%;
     --secondary-foreground: 210 25% 92%;
-    --muted: 217 20% 16%;
+    --muted: 220 22% 15%;
     --muted-foreground: 215 14% 66%;
-    --accent: 158 30% 18%;
-    --accent-foreground: 158 62% 72%;
+    --accent: 22 45% 17%;
+    --accent-foreground: 24 100% 76%;
     --destructive: 0 62% 42%;
     --destructive-foreground: 0 0% 98%;
-    --border: 217 18% 22%;
-    --input: 217 18% 25%;
-    --ring: 158 58% 47%;
-    --chart-1: 158 58% 52%;
-    --chart-2: 199 73% 58%;
-    --chart-3: 36 85% 62%;
-    --chart-4: 260 65% 72%;
-    --chart-5: 0 68% 66%;
+    --border: 218 20% 22%;
+    --input: 218 20% 25%;
+    --ring: 22 96% 58%;
+    --chart-1: 22 96% 60%;
+    --chart-2: 205 78% 62%;
+    --chart-3: 154 56% 54%;
+    --chart-4: 260 68% 72%;
+    --chart-5: 0 74% 66%;
   }
 
   * {
@@ -68,11 +68,10 @@
 
   body {
     @apply bg-background text-foreground antialiased;
-    background-image: radial-gradient(
-      hsl(var(--foreground) / 0.035) 0.65px,
-      transparent 0.65px
-    );
-    background-size: 18px 18px;
+    background-image:
+      radial-gradient(ellipse at 12% 0%, hsl(var(--primary) / 0.07), transparent 34rem),
+      radial-gradient(hsl(var(--foreground) / 0.035) 0.65px, transparent 0.65px);
+    background-size: auto, 18px 18px;
   }
 
   ::selection {
@@ -87,11 +86,26 @@
 
 @layer components {
   .surface-card {
-    @apply rounded-2xl border bg-card shadow-sm transition-all duration-200;
+    @apply rounded-2xl border border-border/80 bg-card shadow-[0_8px_28px_-18px_hsl(var(--foreground)/0.28)] transition-all duration-200;
   }
 
   .surface-card-hover {
-    @apply hover:-translate-y-0.5 hover:shadow-lg;
+    @apply hover:-translate-y-1 hover:border-primary/25 hover:shadow-[0_18px_42px_-22px_hsl(var(--primary)/0.35)];
+  }
+
+  .glass-surface {
+    @apply border border-white/10 bg-slate-950/85 shadow-[0_28px_90px_-40px_rgba(15,23,42,0.65)] backdrop-blur-2xl;
+  }
+
+  .technical-grid {
+    background-image:
+      linear-gradient(to right, hsl(var(--foreground) / 0.055) 1px, transparent 1px),
+      linear-gradient(to bottom, hsl(var(--foreground) / 0.055) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+
+  .interactive-outline {
+    @apply transition-all duration-200 hover:border-primary/30 hover:shadow-[0_10px_30px_-18px_hsl(var(--primary)/0.6)];
   }
 }
 
